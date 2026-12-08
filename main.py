@@ -18,6 +18,7 @@ def main() -> None:
     assert 1 <= len(LINE) <= 200, f"line must be 1-200 characters, got {len(LINE)}"
     assert LINE.strip(), "line must not be only whitespace"
     assert "\n" not in LINE, "line must be a single line"
+    assert LINE == LINE.strip(), "line must be trimmed, exactly as judged"
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
